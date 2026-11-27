@@ -1,0 +1,61 @@
+{
+  "name": "Export Record PDFs",
+  "namespace": "CHUNice\\ExportRecordPdfs",
+  "description": "Generates one PDF per record (all instruments, with data) for the current project, bundles them in a ZIP kept in a private location, offers the ZIP for download to the initiating user only and sends a notification e-mail (never the ZIP itself) to a configured address. Designed to be enabled temporarily on a project, then disabled.",
+  "documentation": "README.md",
+  "framework-version": 16,
+  "authors": [
+    {
+      "name": "Pierre HEBEL",
+      "email": "hebel.p@chu-nice.fr",
+      "institution": "CHU de Nice"
+    }
+  ],
+  "compatibility": {
+    "redcap-version-min": "16.0.0",
+    "php-version-min": "7.4.0"
+  },
+  "links": {
+    "project": [
+      {
+        "name": "Export record PDFs",
+        "icon": "fas fa-file-pdf",
+        "url": "index.php",
+        "show-header-and-footer": true
+      }
+    ]
+  },
+  "project-settings": [
+    {
+      "key": "api-token",
+      "name": "API token of the current project (needs PDF/data export rights; the token owner must NOT be restricted to a DAG). It is erased automatically after a successful export.",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "recipient-email",
+      "name": "E-mail address that receives the export notification",
+      "type": "email",
+      "required": true
+    },
+    {
+      "key": "api-url",
+      "name": "REDCap API URL (optional, default: this server's API URL, e.g. https://redcap.example.org/api/)",
+      "type": "text"
+    },
+    {
+      "key": "storage-path",
+      "name": "Absolute server path for private storage (optional, must be OUTSIDE the web root and writable by PHP; default: system temp dir)",
+      "type": "text"
+    }
+  ],
+  "crons": [
+    {
+      "cron_name": "purge_exports",
+      "cron_description": "Deletes stored PDF exports older than 24 hours",
+      "method": "purgeCron",
+      "cron_frequency": "3600",
+      "cron_max_run_time": "300"
+    }
+  ]
+}
